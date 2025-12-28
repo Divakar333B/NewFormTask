@@ -1,0 +1,146 @@
+﻿@model MVC.Models.FormViewModel
+
+<h3>Form Details</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Registration Id</th>
+        <td>@Model.RegId</td>
+
+    <tr>
+        <th>Full Name</th>
+        <td>@Model.FullName</td>
+    </tr>
+
+    <tr>
+        <th>Date of Birth</th>
+        <td>@Model.Dob.ToShortDateString()</td>
+    </tr>
+
+    <tr>
+        <th>Age</th>
+        <td>@Model.Age</td>
+    </tr>
+
+    <tr>
+        <th>Gender</th>
+        <td>@Model.Gender</td>
+    </tr>
+
+    <tr>
+        <th>Color</th>
+        <td>
+            <span style="display:inline-block;width:40px;height:20px;
+                         background:@Model.ColorHex;border:1px solid #000">
+            </span>
+            @Model.ColorHex
+        </td>
+    </tr>
+
+    <tr>
+        <th>Skills</th>
+        <td>
+            @foreach (var skill in Model.Skills)
+            {
+                <span class="badge bg-primary">@skill</span>
+            }
+        </td>
+    </tr>
+
+    <tr>
+        <th>Location</th>
+        <td>
+            @Model.Country, @Model.State, @Model.District
+        </td>
+    </tr>
+
+    <tr>
+        <th>Mobile Number</th>
+        <td>@Model.CountryCode @Model.MobileNumber</td>
+    </tr>
+
+    <tr>
+        <th>Submitted At</th>
+        <td>@Model.SubmittedAt</td>
+    </tr>
+
+    <!-- FILES SECTION -->
+
+    <tr>
+        <th>Image</th>
+        <td>
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <img src="https://localhost:7119/@Model.ImagePath"
+                     width="120"
+                     style="border:1px solid #ccc" />
+                <br />
+                <a class="btn btn-primary" href="https://localhost:7119/api/form/download?path=@Model.ImagePath" download="">Download</a>
+            }
+            else
+            {
+                <span>No Image</span>
+            }
+        </td>
+    </tr>
+
+    <tr>
+        <th>Audio</th>
+        <td>
+            @if (!string.IsNullOrEmpty(Model.AudioPath))
+            {
+                <audio controls>
+                    <source src="https://localhost:7119/@Model.AudioPath">
+                </audio>
+                <br />
+                <a class="btn btn-primary" href="https://localhost:7119/api/form/download?path=@Model.AudioPath" download>Download</a>
+            }
+            else
+            {
+                <span>No Audio</span>
+            }
+        </td>
+    </tr>
+
+    <tr>
+        <th>Video</th>
+        <td>
+            @if (!string.IsNullOrEmpty(Model.VideoPath))
+            {
+                <video width="250" controls>
+                    <source src="https://localhost:7119/@Model.VideoPath">
+                </video>
+                <br />
+                <a class="btn btn-primary" href="https://localhost:7119/api/form/download?path=@Model.VideoPath" download>Download</a>
+            }
+            else
+            {
+                <span>No Video</span>
+            }
+        </td>
+    </tr>
+
+    <tr>
+        <th>Resume</th>
+        <td>
+            @if (!string.IsNullOrEmpty(Model.ResumePath))
+            {
+                <a class="btn btn-success" href="https://localhost:7119/@Model.ResumePath" target="_blank">View Resume</a>
+
+
+                <a class="btn btn-primary" href="https://localhost:7119/api/form/download?path=@Model.ResumePath">
+                    Download Resume
+                </a>
+
+            }
+            else
+            {
+                <span>No Resume</span>
+            }
+        </td>
+    </tr>
+
+</table>
+
+<a asp-action="List" class="btn btn-secondary">Back</a>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>

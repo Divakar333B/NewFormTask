@@ -1,0 +1,284 @@
+﻿@model MVC.Models.FormViewModel;
+
+<h2>Form Task</h2>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+
+    <!-- 1. Full Name Section -->
+    <div class="row">
+        <div class="col">
+            <label>First Name</label>
+            <input asp-for="FirstName" id="FirstName" class="form-control" />
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+
+        <div class="col">
+            <label>Middle Name</label>
+            <input asp-for="MiddleName" id="MiddleName" class="form-control" />
+            <span asp-validation-for="MiddleName" class="text-danger"></span>
+        </div>
+
+        <div class="col">
+            <label>Last Name</label>
+            <input asp-for="LastName" id="LastName" class="form-control" />
+            <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+    </div>
+
+    <label class="mt-2">Full Name</label>
+    <input asp-for="FullName" id="FullName" class="form-control" readonly />
+
+    <hr />
+
+    <!-- 2. DOB + Age -->
+    <label>DOB</label>
+    <input asp-for="Dob" id="Dob" type="date" class="form-control" readonly />
+    <span asp-validation-for="Dob" class="text-danger"></span>
+
+    <label class="mt-2">Age</label>
+    <input asp-for="Age" id="Age" class="form-control" readonly />
+
+    <span id="AgeWarn" class="text-danger"></span>
+
+    <hr />
+
+    <!-- 3. Gender -->
+    <input asp-for="Gender" type="radio" value="Male" /> Male
+    <input asp-for="Gender" type="radio" value="Female" /> Female
+    <input asp-for="Gender" type="radio" value="Other" /> Other
+    <span asp-validation-for="Gender" class="text-danger"></span>
+
+    <hr />
+
+    <!-- 4. Color -->
+    <label>Pick Color</label>
+    <input type="color" asp-for="ColorHex" id="ColorPicker" class="form-control" />
+    <span asp-validation-for="ColorHex" class="text-danger"></span>
+
+    <label class="mt-2">Hex Code</label>
+    <input id="HexCode" asp-for="ColorHex" class="form-control" readonly />
+
+    <div id="ColorBox"
+         style="width:50px;height:50px;border:1px solid black;margin-top:10px;"></div>
+
+    <hr />
+
+    <!-- 5. Skills -->
+   @*  <label>Skills</label><br />
+    <input type="checkbox" name="Skills" value="Html" /> Html
+    <input type="checkbox" name="Skills" value="Css" /> Css
+    <input type="checkbox" name="Skills" value="JavaScript" /> JavaScript
+    <input type="checkbox" name="Skills" value="C#" /> C#
+    <input type="checkbox" name="Skills" value="SQL" /> SQL
+    <input type="checkbox" name="Skills" value="React" /> React *@
+
+    @{
+        var allSkills = new[] { "Html", "Css", "JavaScript", "C#", "SQL", "React" };
+    }
+
+    <label>Skills</label><br />
+
+    @foreach (var skill in allSkills)
+    {
+        <label>
+            <input type="checkbox"
+                   name="Skills"
+                   value="@skill"
+                   @(Model.Skills != null && Model.Skills.Contains(skill) ? "checked" : "") />
+            @skill
+        </label>
+    }
+
+    <br /><br />
+
+    <!-- 6. Country / State / District / Mobile -->
+    <label>Country</label>
+    <select asp-for="Country" id="Country" class="form-control">
+        <option value="">-- Select Country --</option>
+        <option>India</option>
+        <option>USA</option>
+    </select>
+    <span asp-validation-for="Country" class="text-danger"></span>
+
+    <label class="mt-2">State</label>
+    <select asp-for="State" id="State" class="form-control"></select>
+
+    <label class="mt-2">District</label>
+    <select asp-for="District" id="District" class="form-control"></select>
+
+    <label class="mt-2">Country Code</label>
+    <input asp-for="CountryCode" id="CountryCode" class="form-control" readonly />
+
+    <label class="mt-2">Mobile</label>
+    <input asp-for="MobileNumber" class="form-control" />
+    <span asp-validation-for="MobileNumber" class="text-danger"></span>
+
+    <hr />
+
+    <!-- 7. File Upload -->
+    @* <label>Image</label>
+    <input asp-for="ImageFile" type="file" class="form-control" accept="image/jpeg,image/png,image/jpg" />
+    <span asp-validation-for="ImageFile" class="text-danger"></span>
+
+    <br />
+
+    <label class="mt-2">Audio</label>
+    <input asp-for="AudioFile" type="file" class="form-control" accept="audio/mp3" />
+    <span asp-validation-for="AudioFile" class="text-danger"></span>
+
+    <br />
+
+    <label class="mt-2">Video</label>
+    <input asp-for="VideoFile" type="file" class="form-control" accept="video/*" />
+    <span asp-validation-for="VideoFile" class="text-danger"></span>
+
+    <br />
+
+    <label class="mt-2">Resume</label>
+    <input asp-for="ResumeFile" type="file" class="form-control" accept=".doc,.docx,.pdf" />
+    <span asp-validation-for="ResumeFile" class="text-danger"></span>
+
+    <div id="Preview" class="mt-2"></div> *@
+
+    <label>Image</label>
+    <input asp-for="ImageFile" type="file" class="form-control" accept="image/jpeg, image/jpg, image/png" />
+
+    @if (!string.IsNullOrEmpty(Model.ImagePath))
+    {
+        <label>Existing Image Path</label>
+        <input type="text"
+               class="form-control"
+               value="@Model.ImagePath"
+               disabled />
+    }
+
+    <br/>
+    <label>Audio</label>
+    <input asp-for="AudioFile" type="file" class="form-control" accept="audio/mp3" />
+
+    @if (!string.IsNullOrEmpty(Model.AudioPath))
+    {
+        <label>Existing Audio Path</label>
+        <input type="text"
+               class="form-control"
+               value="@Model.AudioPath"
+               disabled />
+    }
+    <br />
+    <label>Video</label>
+    <input asp-for="VideoFile" type="file" class="form-control" accept="video/*" />
+
+    @if (!string.IsNullOrEmpty(Model.VideoPath))
+    {
+        <label>Existing Video Path</label>
+        <input type="text"
+               class="form-control"
+               value="@Model.VideoPath"
+               disabled />
+    }
+    <br 
+    <label>Resume</label>
+    <input asp-for="ResumeFile" type="file" class="form-control" accept=".doc,.docx,.pdf" />
+
+    @if (!string.IsNullOrEmpty(Model.ResumePath))
+    {
+        <label>Existing Resume Path</label>
+        <input type="text"
+               class="form-control"
+               value="@Model.ResumePath"
+               disabled />
+    }
+
+
+    <hr />
+
+    <button type="submit" class="btn btn-success">Update</button>
+
+</form>
+@section Scripts {
+    <script>
+        // 1. Full Name
+        $("#FirstName, #MiddleName, #LastName").on("keyup", function () {
+            let full = $("#FirstName").val() + " " + $("#MiddleName").val() + " " + $("#LastName").val();
+            $("#FullName").val(full.trim());
+        });
+
+        // 2. DOB -> Age
+        $("#Dob").on("change", function () {
+            let dob = new Date($(this).val());
+            let diff = Date.now() - dob.getTime();
+            let age = new Date(diff).getUTCFullYear() - 1970;
+
+            $("#Age").val(age);
+
+            if (age <= 18)
+                $("#AgeWarn").text("Age must be above 18!");
+            else
+                $("#AgeWarn").text("");
+        });
+
+        // 4. Color Picker
+        $("#ColorPicker").on("input", function () {
+            let color = $(this).val();
+            $("#HexCode").val(color);
+            $("#ColorBox").css("background", color);
+        });
+
+        // 5. Add Skill
+        $("#AddSkill").click(function () {
+            let skill = $("#NewSkill").val();
+            if (skill.trim() !== "") {
+                $("#SkillList").append(`<label><input type="checkbox" name="skills" value="${skill}" /> ${skill}</label>`);
+                $("#NewSkill").val("");
+            }
+        });
+
+        // 6. Country → Auto country code
+        const countryData = {
+            "India": { code: "+91", states: { "Tamil Nadu": ["Salem", "Chennai"], "Kerala": ["Kochi", "Trivandrum"], "Karnataka": ["Bangalore", "Mysore"] } },
+            "USA": { code: "+1", states: { "California": ["LA", "San Diego"],
+        "Texas": ["Houston", "Dallas"],
+        "Florida": ["Miami", "Tampa"] } }
+        };
+
+                $(document).ready(function () {
+            if ($("#Country").val()) {
+                $("#Country").trigger("change");
+                setTimeout(() => {
+                    $("#State").val("@Model.State").trigger("change");
+                    setTimeout(() => {
+                        $("#District").val("@Model.District");
+                    }, 200);
+                }, 200);
+            }
+        });
+
+
+        $("#Country").on("change", function () {
+            let c = $(this).val();
+            $("#CountryCode").val(countryData[c].code);
+
+            let states = Object.keys(countryData[c].states);
+            $("#State").html(states.map(s => `<option>${s}</option>`));
+
+            $("#State").trigger("change");
+        });
+
+        $("#State").on("change", function () {
+            let c = $("#Country").val();
+            let s = $(this).val();
+
+            let districts = countryData[c].states[s];
+            $("#District").html(districts.map(d => `<option>${d}</option>`));
+        });
+
+        $("#Country").trigger("change");
+
+        // 7. File preview
+        $("input[type='file']").on("change", function () {
+            let file = this.files[0];
+            $("#Preview").append(`<p>${file.name}</p>`);
+        });
+    </script>
+}

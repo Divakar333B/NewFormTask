@@ -1,0 +1,53 @@
+﻿@model IEnumerable<MVC.Models.FormViewModel>
+
+<a asp-action="DeleteAll" class="btn btn-danger">Delete All</a>
+<br /><br/>
+@if (TempData["Msg"] != null)
+{
+    <div id="tempMsg" class="alert alert-success">
+        @TempData["Msg"]
+    </div>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Reg Id</th>
+            <th scope="col">Full Name</th>
+            <th scope="col">Age</th>
+            <th scope="col">Gender</th>
+            <th scope="col">Skills</th>
+            <th scope="col">Mobile Number</th>
+            <th scope="col">Submitted At</th>
+            <th scope="col">Re-action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.RegId</td>
+                <td>@item.FullName</td>
+                <td>@item.Age</td>
+                <td>@item.Gender</td>
+                <td>@string.Join(", ", item.Skills)</td>
+                <td>@item.MobileNumber</td>
+                <td>@item.SubmittedAt.ToString("g")</td>
+                <td>
+                    <a class="btn btn-success" asp-action="View" asp-route-id="@item.Id">View</a>
+                    <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<script>
+    setTimeout(function () {
+        const msg = document.getElementById("tempMsg");
+        if (msg) {
+            msg.style.display = "none";
+        }
+    }, 2000); // 5 seconds
+</script>
